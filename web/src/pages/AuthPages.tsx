@@ -52,7 +52,7 @@ const loginSchema = z.object({
 });
 
 export function LoginPage() {
-  const { user, login } = useAuth();
+  const { user, login, logout } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(loginSchema) });
@@ -62,6 +62,17 @@ export function LoginPage() {
     setLoading(true);
     try {
       const u = await login(v.username, v.password);
+      const portalMode = import.meta.env.VITE_PORTAL_MODE || "combined";
+      if (portalMode === "admin" && u.role !== "admin") {
+        logout();
+        toast.error("This portal is for administrators only.");
+        return;
+      }
+      if (portalMode === "user" && u.role !== "resident") {
+        logout();
+        toast.error("Use the admin portal or collector app for this account.");
+        return;
+      }
       if (u.role === "collector") {
         toast.info("Collectors use the mobile app. Showing your account here for now.");
       }

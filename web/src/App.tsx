@@ -19,11 +19,13 @@ function Guard({ roles, children }: { roles: Role[]; children: ReactNode }) {
 const ic = "h-[18px] w-[18px]";
 
 export default function App() {
+  const portalMode = import.meta.env.VITE_PORTAL_MODE || "combined";
+
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignupPage />} />
-      <Route path="/app" element={
+      {portalMode !== "admin" && <Route path="/signup" element={<SignupPage />} />}
+      {portalMode !== "admin" && <Route path="/app" element={
         <Guard roles={["resident", "collector"]}>
           <AppShell
             nav={[{ to: "/app", label: "My pickups", icon: <Home className={ic} />, end: true },
@@ -33,8 +35,8 @@ export default function App() {
         <Route index element={<ResidentHome />} />
         <Route path="new" element={<NewRequestPage />} />
         <Route path="requests/:id" element={<RequestDetailPage />} />
-      </Route>
-      <Route path="/admin" element={
+      </Route>}
+      {portalMode !== "user" && <Route path="/admin" element={
         <Guard roles={["admin"]}>
           <AppShell
             nav={[{ to: "/admin", label: "Dashboard", icon: <LayoutDashboard className={ic} />, end: true },
@@ -45,7 +47,7 @@ export default function App() {
         <Route index element={<AdminDashboard />} />
         <Route path="requests" element={<AdminRequests />} />
         <Route path="users" element={<AdminUsers />} />
-      </Route>
+      </Route>}
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
