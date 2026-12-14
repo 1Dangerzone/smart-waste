@@ -7,6 +7,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 os.environ.setdefault("USE_SQLITE", "true")
+os.environ.setdefault("SQLITE_PATH", "/tmp/smart_waste.sqlite3")
 os.environ.setdefault("DEBUG", "false")
 os.environ.setdefault("ALLOWED_HOSTS", "*")
 os.environ.setdefault("CORS_ALLOW_ALL_ORIGINS", "true")
