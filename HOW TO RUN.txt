@@ -1,0 +1,27 @@
+SMART WASTE - HOW TO RUN (Windows)
+
+BEFORE (one time)
+1. Install Python 3.11 from python.org. On the first screen tick "Add python.exe to PATH".
+2. Install Node.js LTS from nodejs.org (click Next until done).
+3. Restart the laptop.
+
+SETUP (one time, needs internet, about 5-10 minutes)
+4. Extract this zip to the Desktop.
+5. Open the "smart-waste" folder and double-click SETUP.bat. Wait until it says "Setup complete".
+
+EVERY TIME YOU DEMO
+6. Connect the laptop and the phone to the same Wi-Fi or the phone's hotspot.
+7. Double-click START.bat. Two black windows open (keep them open) and the web portal opens in the browser.
+8. START.bat shows the laptop IP (IPv4), for example 10.162.61.235.
+9. On the phone, open the Smart Waste app, tap "Server", enter http://<that IP>:8000 and Save.
+10. Log in. Password for everyone: demo1234
+    Web: admin    Phone: resident1 ... resident12 or collector1 ... collector4
+
+IF THE PHONE SAYS "Cannot reach the server"
+- Check the IP in the app matches the one START.bat shows (it changes when Wi-Fi changes).
+- Windows Security > Firewall > Allow an app through firewall > Change settings >
+  tick Private and Public for every "Python" / "python.exe" line, then OK.
+- Use the phone's hotspot instead of college/hostel Wi-Fi.
+
+FRESH DATA BEFORE A PRESENTATION
+- Double-click RESET-DEMO-DATA.bat.
